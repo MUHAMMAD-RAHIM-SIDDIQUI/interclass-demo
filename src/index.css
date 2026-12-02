@@ -1,26 +1,53 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme {
-  --color-navy-950: #0a1f44;
-  --color-navy-900: #0b2a5b;
-  --color-navy-800: #103a7d;
-  --color-royal-600: #1d4ed8;
-  --color-royal-500: #2563eb;
-  --color-royal-100: #dbeafe;
-  --color-royal-50: #eff6ff;
-  --color-gold-500: #d4a017;
-  --color-gold-400: #f5b301;
-  --color-gold-100: #fef3c7;
-  --color-gold-50: #fffbeb;
-  --font-sans: system-ui, "Segoe UI", Roboto, sans-serif;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-surface text-navy antialiased;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    overflow-x: hidden;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Sora', 'Plus Jakarta Sans', sans-serif;
+  }
+  ::selection {
+    background: rgba(49, 87, 213, 0.18);
+  }
 }
 
-html,
-body {
-  background: #eef2f7;
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-200 focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-royal text-white hover:bg-blue-700 active:scale-[0.98] shadow-card;
+  }
+  .btn-gold {
+    @apply btn bg-gold text-navy hover:brightness-105 active:scale-[0.98];
+  }
+  .btn-outline {
+    @apply btn border border-navy/15 bg-white text-navy hover:border-navy/30 hover:bg-surface active:scale-[0.98];
+  }
+  .btn-ghost {
+    @apply btn text-navy hover:bg-navy/5;
+  }
+  .card {
+    @apply rounded-2xl bg-white shadow-card border border-navy/5;
+  }
+  .input {
+    @apply w-full rounded-xl border border-navy/15 bg-white px-4 py-2.5 text-sm text-navy placeholder-navy/40 focus:border-royal focus:outline-none focus:ring-4 focus:ring-royal/10 transition;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wider text-navy/60;
+  }
 }
 
-body {
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-}
+.scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(16,28,58,0.15); border-radius: 99px; }
