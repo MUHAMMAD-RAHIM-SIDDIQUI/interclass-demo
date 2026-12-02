@@ -100,7 +100,7 @@ export default function SignIn() {
             <div className="h-px flex-1 bg-navy/10" />
           </div>
 
-          <button onClick={() => navigate('/onboarding')} className="btn-gold w-full text-base">
+          <button onClick={enterDemo} className="btn-gold w-full text-base">
             Explore Demo <ArrowRight size={18} />
           </button>
 
