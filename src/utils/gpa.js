@@ -12,10 +12,20 @@ export const GRADE_POINTS = Object.fromEntries(
   GRADE_SCALE.map((g) => [g.grade, g.point])
 );
 
-export function calculateGPA(courses) {
-  const valid = courses.filter(
-    (c) => c.grade && Number(c.creditUnit) > 0
+// A row only counts once the student has named it. "Add course" creates a
+// blank row (no code/title, 2 units, grade A) — it must not move the GPA,
+// total units, or grade summary counts until it is filled in.
+export function isCountedCourse(c) {
+  return (
+    !!c.grade &&
+    Number(c.creditUnit) > 0 &&
+    String(c.code ?? '').trim() !== '' &&
+    String(c.title ?? '').trim() !== ''
   );
+}
+
+export function calculateGPA(courses) {
+  const valid = courses.filter(isCountedCourse);
   const totalUnits = valid.reduce((s, c) => s + Number(c.creditUnit), 0);
   const totalPoints = valid.reduce(
     (s, c) => s + Number(c.creditUnit) * (GRADE_POINTS[c.grade] ?? 0),
