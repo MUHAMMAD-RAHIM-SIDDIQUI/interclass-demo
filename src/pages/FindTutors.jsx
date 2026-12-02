@@ -151,7 +151,7 @@ export default function FindTutors() {
             <div className="relative h-32 bg-gradient-to-br from-navy to-royal">
               <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(circle_at_20%_30%,#E6B84A_0,transparent_40%)]" />
             </div>
-            <div className="px-6 pb-6">
+            <div className="relative px-6 pb-6">
               <div className="-mt-10 flex items-end gap-4">
                 <Avatar name={selected.name} src={selected.photo} className="h-20 w-20 rounded-2xl border-4 border-white object-cover shadow-card text-lg" />
                 <div className="pb-1">
