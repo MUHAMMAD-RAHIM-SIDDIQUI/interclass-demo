@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Plus, Trash2, RotateCcw, Calculator, TrendingUp, Award, Save } from 'lucide-react';
-import { GRADE_SCALE, GRADE_POINTS, calculateGPA, calculateCGPA, gradeColor, performanceLabel } from '../utils/gpa';
+import { GRADE_SCALE, GRADE_POINTS, calculateGPA, calculateCGPA, gradeColor, performanceLabel, isCountedCourse } from '../utils/gpa';
 import { storage } from '../utils/storage';
 import { useToast } from '../context/ToastContext';
 
@@ -276,7 +276,7 @@ export default function GPACalculator() {
                 <p className="text-xs font-semibold text-royal">Estimated CGPA</p>
                 <p className="font-display text-2xl font-extrabold text-navy">
                   {cgpaResult.cgpa.toFixed(2)}
-                  <span className="text-xs text-navy/40"> / 5.00 · {cgpaResult.totalUnits} total units</span>
+                  <span className="text-xs text-navy/40">{` / 5.00 · ${cgpaResult.totalUnits} total units`}</span>
                 </p>
               </div>
             )}
@@ -311,7 +311,7 @@ export default function GPACalculator() {
           <h3 className="font-display text-lg font-bold text-navy">Grade summary</h3>
           <div className="mt-4 grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {GRADE_SCALE.map((g) => {
-              const count = courses.filter((c) => c.grade === g.grade && Number(c.creditUnit) > 0).length;
+              const count = courses.filter((c) => c.grade === g.grade && isCountedCourse(c)).length;
               return (
                 <div key={g.grade} className="rounded-xl border border-navy/5 bg-surface p-3 text-center">
                   <span className={`inline-block rounded-md px-2 py-0.5 text-sm font-bold ${gradeColor(g.grade)}`}>
