@@ -1,5 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { GraduationCap, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 
 const PLATFORM_LINKS = [
   { label: 'Past Questions', to: '/app/past-questions' },
@@ -9,7 +9,6 @@ const PLATFORM_LINKS = [
 ];
 
 const COMPANY_LINKS = [
-  { label: 'About', to: '/' },
   { label: 'Features', hash: 'features' },
   { label: 'How it works', hash: 'how' },
   { label: 'Roadmap', hash: 'roadmap' },
@@ -38,17 +37,6 @@ export default function Footer() {
           <p className="mt-3 max-w-xs text-sm text-navy/60">
             The student-to-student education network. Learn Together. Grow Together.
           </p>
-          <div className="mt-4 flex gap-2">
-            {[Twitter, Linkedin, Instagram].map((Icon, i) => (
-              <button
-                key={i}
-                className="grid h-9 w-9 place-items-center rounded-lg bg-navy/5 text-navy/60 hover:bg-royal/10 hover:text-royal transition"
-                aria-label="Social link"
-              >
-                <Icon size={16} />
-              </button>
-            ))}
-          </div>
         </div>
 
         <div>
