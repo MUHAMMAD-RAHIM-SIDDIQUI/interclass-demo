@@ -2,25 +2,48 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { GraduationCap, ArrowRight, Sparkles } from 'lucide-react';
 import Input from '../components/ui/Input';
 import { useToast } from '../context/ToastContext';
+import { useDemo } from '../context/DemoContext';
 import { storage } from '../utils/storage';
 import { useState } from 'react';
+
+// Demo sign-in has no backend, so the profile is built from the email the
+// visitor typed — otherwise they would land on the sample student's
+// profile (Alex Johnson) after signing in with their own email.
+const nameFromEmail = (email) => {
+  const local = (email.split('@')[0] || '').trim();
+  const name = local
+    .split(/[._-]+/)
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(' ');
+  return name || 'Demo Student';
+};
 
 export default function SignIn() {
   const [params] = useSearchParams();
   const navigate = useNavigate();
   const toast = useToast();
+  const { setProfile, DEFAULT_PROFILE } = useDemo();
   const [form, setForm] = useState({ email: '', password: '' });
 
-  const enterDemo = () => {
+  const enterDemo = (profile) => {
+    if (profile) setProfile(profile);
     storage.set('interclass.onboarded', true);
-    toast('Entering demo as Alex Johnson (FUTA · CS · 200L)', 'success');
+    toast(`Entering demo as ${profile?.name ?? 'Alex Johnson'}`, 'success');
     navigate('/app');
   };
 
   const onSubmit = (e) => {
     e.preventDefault();
     if (!form.email) return toast('Enter an email or use Explore Demo', 'error');
-    enterDemo();
+    enterDemo({
+      ...DEFAULT_PROFILE,
+      name: nameFromEmail(form.email),
+      email: form.email,
+      matric: '',
+      avatar: '',
+      bio: `${DEFAULT_PROFILE.level} ${DEFAULT_PROFILE.department} student at ${DEFAULT_PROFILE.shortUniversity}.`,
+    });
   };
 
   return (
@@ -69,7 +92,7 @@ export default function SignIn() {
 
           <h1 className="mt-4 font-display text-3xl font-extrabold text-navy">Welcome back</h1>
           <p className="mt-2 text-sm text-navy/60">
-            Sign in is disabled in demo mode. Use the button below to explore as a sample student.
+            Demo sign-in only — no real account. Sign in with any email to explore as yourself, or use the button below to enter as our sample student, Alex Johnson.
           </p>
 
           <form onSubmit={onSubmit} className="mt-8 space-y-4">
