@@ -5,9 +5,9 @@ import { GraduationCap, Menu, X } from 'lucide-react';
 const links = [
   { to: '/', label: 'Home' },
   { to: '/#features', label: 'Features', hash: true },
-  { to: '/#past-questions', label: 'Past Questions', hash: true },
-  { to: '/#tutors', label: 'Find Tutors', hash: true },
-  { to: '/#gpa', label: 'GPA Calculator', hash: true },
+  { to: '/app/past-questions', label: 'Past Questions' },
+  { to: '/app/tutors', label: 'Find Tutors' },
+  { to: '/app/gpa', label: 'GPA Calculator' },
 ];
 
 export default function Navbar() {
