@@ -154,7 +154,7 @@ export default function FindTutors() {
             <div className="relative px-6 pb-6">
               <div className="-mt-10 flex items-end gap-4">
                 <Avatar name={selected.name} src={selected.photo} className="h-20 w-20 rounded-2xl border-4 border-white object-cover shadow-card text-lg" />
-                <div className="pb-1">
+                <div className="pt-11 pb-1">
                   <div className="flex items-center gap-1.5">
                     <h2 className="font-display text-xl font-extrabold text-navy">{selected.name}</h2>
                     {selected.verified && <BadgeCheck size={18} className="text-royal" />}
