@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { GraduationCap, ArrowRight, ArrowLeft, Users, BookOpen } from 'lucide-react';
 import Input from '../components/ui/Input';
 import Select from '../components/ui/Select';
@@ -22,6 +22,7 @@ const STEPS = ['You', 'Study', 'Role'];
 
 export default function Onboarding() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const toast = useToast();
   const { setProfile, DEFAULT_PROFILE } = useDemo();
   const [step, setStep] = useState(1);
@@ -59,7 +60,8 @@ export default function Onboarding() {
     });
     storage.set('interclass.onboarded', true);
     toast(`Welcome, ${form.name.trim().split(' ')[0]}. Your demo profile is ready.`, 'success');
-    navigate('/app');
+    const next = params.get('next');
+    navigate(next && next.startsWith('/app') ? next : '/app');
   };
 
   return (
